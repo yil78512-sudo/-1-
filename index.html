@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凝视叙事 · 捣练图</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <h1>凝视叙事 · 捣练图</h1>
+  <p>叙事人物 → 动态苏醒 → 凝视2S，展开发型图鉴</p>
+</header>
+
+<div class="stage" id="stage">
+  <img src="daolian_static.jpg" class="static-base" alt="捣练图静态底图">
+  <video id="dynamicVideo" class="dynamic-video" src="daolian_dynamic.mp4" autoplay muted loop playsinline></video>
+  <div class="focus-rect" id="focusRect"></div>
+
+  <!-- 原左/右信息图已删除，仅保留空占位，避免旧结构报错。 -->
+  <div id="leftCard" class="card deprecated-card" aria-hidden="true"></div>
+  <div id="rightCard" class="card deprecated-card" aria-hidden="true"></div>
+
+  <!-- 四个原有发型 + 左侧新增高髻垂鬓式：只展示正面图，停留5秒，不展示背面，不检测双眨。 -->
+  <div id="centerCard" class="card center-card center-image-card">
+    <img id="centerHairImg" src="center_ui.png" alt="双环髻正面说明UI">
+  </div>
+
+  <div id="gaojiCard" class="card gaoji-image-card">
+    <img id="gaojiHairImg" src="gaoji_ui.png" alt="高髻正面说明UI">
+  </div>
+
+  <div id="middleHairCard" class="card middle-hair-image-card">
+    <img id="middleHairImg" src="middle_hair_front.png" alt="双鬟高髻正面说明UI">
+  </div>
+
+  <!-- 新增：左侧拉布人物区域。只在原来无发型弹出的左侧区域替换为高髻垂鬓式，不改其他发型。 -->
+  <div id="leftChuibinCard" class="card middle-hair-image-card left-chuibin-image-card">
+    <img id="leftChuibinImg" src="left_chuibin_ui.png" alt="高髻垂鬓式正面说明UI">
+  </div>
+
+  <!-- 新增：第一片段右侧站立女子 / 弯腰小孩触发“双鬟垂髻”。 -->
+  <div id="shuanghuanChuibinCard" class="card middle-hair-image-card shuanghuan-chuibin-image-card">
+    <img id="shuanghuanChuibinImg" src="shuanghuan_chuibin_ui.png" alt="双鬟垂髻正面说明UI">
+  </div>
+
+  <div id="shuangluanCard" class="card shuangluan-image-card">
+    <img id="shuangluanHairImg" src="shuangluan_ui.png" alt="双鬟髻正面说明UI">
+  </div>
+
+  <div class="camera-card">
+    <video id="camera" autoplay muted playsinline></video>
+    <div class="camera-status">
+      <span id="camDot"></span>
+      <strong id="camLabel">摄像头未开启</strong>
+    </div>
+  </div>
+
+  <div class="debug">
+    <div>状态：<strong id="statusText">等待启动</strong></div>
+    <div>区域：<strong id="directionText">中心</strong></div>
+    <div>凝视：<strong id="dwellText">0s</strong></div>
+    <div>展示：<strong id="blinkText">正面5秒</strong></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="startBtn">开启摄像头</button>
+  <button id="calibrateBtn" disabled>中心校准</button>
+</div>
+
+<audio id="bgm" loop>
+  <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
