@@ -1,0 +1,1103 @@
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:#050505;
+font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+color:#fff;
+overflow:hidden;
+}
+
+.header{
+text-align:center;
+padding:18px 0;
+}
+
+.header h1{
+font-size:52px;
+font-weight:900;
+}
+
+.header p{
+margin-top:8px;
+color:rgba(255,255,255,.7);
+}
+
+.stage{
+position:relative;
+width:96vw;
+max-width:1800px;
+margin:0 auto;
+aspect-ratio:4/1;
+overflow:hidden;
+border-radius:28px;
+background:#000;
+}
+
+.static-base{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(.22);
+}
+
+.dynamic-video{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:1;
+transition:clip-path .2s linear;
+}
+
+.focus-rect{
+position:absolute;
+top:0;
+width:14%;
+height:100%;
+border-left:2px solid rgba(255,220,120,.9);
+border-right:2px solid rgba(255,220,120,.9);
+box-shadow:0 0 60px rgba(255,220,120,.4);
+z-index:5;
+}
+
+.card{
+position:absolute;
+top:50%;
+transform:translateY(-50%) scale(.92);
+width:260px;
+padding:24px;
+background:rgba(0,0,0,.75);
+backdrop-filter:blur(18px);
+border-radius:22px;
+opacity:0;
+transition:all .35s ease;
+z-index:10;
+}
+
+.card.show{
+opacity:1;
+transform:translateY(-50%) scale(1);
+}
+
+.left-card{left:60px}
+.center-card{
+left:50%;
+transform:translate(-50%,-50%) scale(.92);
+}
+.center-card.show{
+transform:translate(-50%,-50%) scale(1);
+}
+.right-card{right:60px}
+
+.card h2{
+font-size:32px;
+margin-bottom:12px;
+}
+
+.card p{
+line-height:1.9;
+color:rgba(255,255,255,.82);
+}
+
+.camera-card{
+position:absolute;
+left:18px;
+top:18px;
+width:220px;
+background:rgba(0,0,0,.75);
+border-radius:16px;
+overflow:hidden;
+z-index:20;
+}
+
+#camera{
+width:100%;
+height:150px;
+object-fit:cover;
+transform:scaleX(-1);
+}
+
+.camera-status{
+padding:10px;
+font-size:13px;
+}
+
+#camDot{
+display:inline-block;
+width:10px;
+height:10px;
+border-radius:50%;
+background:#777;
+margin-right:8px;
+}
+
+#camDot.on{
+background:#55dd77;
+}
+
+.debug{
+position:absolute;
+right:18px;
+top:18px;
+padding:18px;
+background:rgba(0,0,0,.75);
+border-radius:18px;
+line-height:1.9;
+z-index:20;
+}
+
+.controls{
+display:flex;
+justify-content:center;
+gap:14px;
+margin-top:18px;
+}
+
+button{
+border:none;
+padding:12px 24px;
+border-radius:999px;
+background:#f3cf4d;
+font-weight:800;
+cursor:pointer;
+}
+
+
+/* ===== 新版布局优化 ===== */
+
+.header{
+padding:10px 0 8px;
+}
+
+.header h1{
+font-size:42px;
+}
+
+.header p{
+font-size:14px;
+margin-top:4px;
+}
+
+.stage{
+margin-top:6px;
+border-radius:32px;
+}
+
+/* 摄像头移动到底部左下角 */
+.camera-card{
+position:fixed !important;
+left:28px !important;
+bottom:24px !important;
+top:auto !important;
+width:170px !important;
+z-index:50 !important;
+background:rgba(0,0,0,.82);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.12);
+box-shadow:0 18px 50px rgba(0,0,0,.45);
+}
+
+#camera{
+height:110px !important;
+}
+
+/* 调试信息移动到底部右下角 */
+.debug{
+position:fixed !important;
+right:28px !important;
+bottom:24px !important;
+top:auto !important;
+padding:16px 18px !important;
+font-size:16px !important;
+background:rgba(0,0,0,.82) !important;
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.12);
+box-shadow:0 18px 50px rgba(0,0,0,.45);
+z-index:50 !important;
+}
+
+/* 控制按钮更紧凑 */
+.controls{
+margin-top:14px !important;
+gap:12px !important;
+}
+
+button{
+padding:10px 22px !important;
+font-size:15px !important;
+}
+
+/* 卡片更轻 */
+.card{
+background:rgba(0,0,0,.64) !important;
+backdrop-filter:blur(22px);
+}
+
+/* 聚焦框更高级 */
+.focus-rect{
+border-left:2px solid rgba(255,225,120,.92);
+border-right:2px solid rgba(255,225,120,.92);
+box-shadow:
+0 0 60px rgba(255,220,120,.32),
+inset 0 0 40px rgba(255,240,180,.08);
+}
+
+/* 让画面更沉浸 */
+.static-base{
+filter:brightness(.18) saturate(.92) !important;
+}
+
+
+/* ===== 修正：黄色框与动态亮区严格同步 ===== */
+.stage{
+  position:relative;
+}
+
+.dynamic-video{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+}
+
+.focus-rect{
+  position:absolute !important;
+  top:0 !important;
+  height:100% !important;
+  width:14% !important;
+  z-index:8 !important;
+  pointer-events:none;
+}
+
+
+/* ===== 去除黄色聚焦框 ===== */
+
+.focus-rect{
+  border-left:none !important;
+  border-right:none !important;
+  box-shadow:none !important;
+  background:transparent !important;
+}
+
+
+/* ===== 仅替换中间弹出UI：图片卡片，不顶满，完整显示 ===== */
+.center-image-card{
+  width:760px !important;
+  max-width:54vw !important;
+  padding:0 !important;
+  background:transparent !important;
+  backdrop-filter:none !important;
+  border-radius:22px !important;
+  overflow:hidden !important;
+  box-shadow:none !important;
+  top:50% !important;
+  left:50% !important;
+  transform:translate(-50%,-50%) scale(.92) !important;
+}
+
+.center-image-card.show{
+  opacity:1 !important;
+  transform:translate(-50%,-50%) scale(1) !important;
+}
+
+.center-image-card img{
+  width:100% !important;
+  height:auto !important;
+  display:block !important;
+  border-radius:22px;
+  box-shadow:
+    0 24px 80px rgba(0,0,0,.48),
+    0 0 34px rgba(255,220,120,.16);
+}
+
+
+/* ===== 左侧片段服饰图鉴：凝视左侧3秒触发，固定在左侧区域中间 ===== */
+.left-image-card{
+  width:720px !important;
+  max-width:42vw !important;
+  padding:0 !important;
+  background:transparent !important;
+  backdrop-filter:none !important;
+  border-radius:22px !important;
+  overflow:hidden !important;
+  box-shadow:none !important;
+  left:25% !important;
+  top:50% !important;
+  transform:translate(-50%,-50%) scale(.92) !important;
+  z-index:30 !important;
+}
+.left-image-card.show{
+  opacity:1 !important;
+  transform:translate(-50%,-50%) scale(1) !important;
+}
+.left-image-card img{
+  width:100% !important;
+  height:auto !important;
+  display:block !important;
+  border-radius:22px;
+  box-shadow:0 24px 80px rgba(0,0,0,.48),0 0 34px rgba(255,220,120,.16);
+}
+
+
+/* ===== 右侧片段图鉴 ===== */
+
+.right-image-card{
+  width:720px !important;
+  max-width:42vw !important;
+
+  padding:0 !important;
+  background:transparent !important;
+  backdrop-filter:none !important;
+
+  border-radius:22px !important;
+  overflow:hidden !important;
+  box-shadow:none !important;
+
+  left:75% !important;
+  top:50% !important;
+
+  transform:translate(-50%,-50%) scale(.92) !important;
+
+  z-index:30 !important;
+}
+
+.right-image-card.show{
+  opacity:1 !important;
+  transform:translate(-50%,-50%) scale(1) !important;
+}
+
+.right-image-card img{
+  width:100% !important;
+  height:auto !important;
+  display:block !important;
+
+  border-radius:22px;
+
+  box-shadow:
+    0 24px 80px rgba(0,0,0,.48),
+    0 0 34px rgba(255,220,120,.16);
+}
+
+
+/* =========================================================
+   中央发型弹出层：参考最后一张图的悬浮效果
+   只控制中间发型UI，不修改长轴外标题/按钮/状态栏字体
+   ========================================================= */
+
+.center-image-card{
+  width: 690px !important;
+  max-width: 50vw !important;
+  max-height: 76vh !important;
+
+  left: 50% !important;
+  top: 45% !important;
+
+  padding: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+
+  transform: translate(-50%,-50%) scale(.80) !important;
+  transform-origin: center center !important;
+
+  transition:
+    opacity .50s ease,
+    transform .50s cubic-bezier(.22,1,.36,1) !important;
+
+  z-index: 45 !important;
+}
+
+.center-image-card.show{
+  opacity: 1 !important;
+  transform: translate(-50%,-50%) scale(.92) !important;
+}
+
+.center-image-card img{
+  width: 100% !important;
+  height: auto !important;
+  max-height: 74vh !important;
+  object-fit: contain !important;
+  display: block !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  filter:
+    drop-shadow(0 24px 60px rgba(0,0,0,.60))
+    drop-shadow(0 0 26px rgba(255,220,120,.16)) !important;
+
+  animation: centerHairFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes centerHairFloat{
+  0%{ transform: translateY(0px); }
+  50%{ transform: translateY(-7px); }
+  100%{ transform: translateY(0px); }
+}
+
+
+/* =========================================================
+   最终版中央发型UI（替换为最新高清米金发光版）
+   ========================================================= */
+
+.center-image-card{
+  width: 760px !important;
+  max-width: 54vw !important;
+  max-height: 78vh !important;
+
+  left: 50% !important;
+  top: 45% !important;
+
+  padding: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+
+  transform: translate(-50%,-50%) scale(.82) !important;
+
+  transition:
+    opacity .52s ease,
+    transform .52s cubic-bezier(.22,1,.36,1) !important;
+
+  z-index: 55 !important;
+}
+
+.center-image-card.show{
+  opacity: 1 !important;
+  transform: translate(-50%,-50%) scale(.94) !important;
+}
+
+.center-image-card img{
+  width: 100% !important;
+  height: auto !important;
+  max-height: 76vh !important;
+  object-fit: contain !important;
+  display: block !important;
+
+  filter:
+    drop-shadow(0 30px 70px rgba(0,0,0,.68))
+    drop-shadow(0 0 34px rgba(255,228,140,.18));
+
+  animation: finalFloat 4.6s ease-in-out infinite;
+}
+
+@keyframes finalFloat{
+  0%{ transform: translateY(0px);}
+  50%{ transform: translateY(-9px);}
+  100%{ transform: translateY(0px);}
+}
+
+
+/* =========================================================
+   修复：整体发型UI过大、顶部标题被裁切
+   方案：整体缩小 + 整体下移
+   ========================================================= */
+
+.center-image-card{
+  width: 620px !important;
+  max-width: 44vw !important;
+  max-height: 68vh !important;
+
+  left: 50% !important;
+  top: 52% !important;
+
+  padding: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+
+  transform: translate(-50%,-50%) scale(.72) !important;
+
+  transition:
+    opacity .52s ease,
+    transform .52s cubic-bezier(.22,1,.36,1) !important;
+
+  z-index: 55 !important;
+}
+
+.center-image-card.show{
+  opacity: 1 !important;
+  transform: translate(-50%,-50%) scale(.82) !important;
+}
+
+.center-image-card img{
+  width: 100% !important;
+  height: auto !important;
+  max-height: 64vh !important;
+  object-fit: contain !important;
+  display: block !important;
+
+  filter:
+    drop-shadow(0 26px 60px rgba(0,0,0,.62))
+    drop-shadow(0 0 28px rgba(255,228,140,.14));
+
+  animation: hairFloatFinal 4.8s ease-in-out infinite;
+}
+
+@keyframes hairFloatFinal{
+  0%{ transform: translateY(0px);}
+  50%{ transform: translateY(-6px);}
+  100%{ transform: translateY(0px);}
+}
+
+
+/* ===== 最终标题修复版 ===== */
+
+.center-image-card{
+  width: 700px !important;
+  max-width: 50vw !important;
+  max-height: 74vh !important;
+
+  left: 50% !important;
+  top: 49% !important;
+
+  transform: translate(-50%,-50%) scale(.78) !important;
+}
+
+.center-image-card.show{
+  transform: translate(-50%,-50%) scale(.90) !important;
+}
+
+.center-image-card img{
+  max-height: 72vh !important;
+  object-fit: contain !important;
+}
+
+
+/* =========================================================
+   基于当前上传版本：弹出的发饰信息放大到占满电脑屏幕
+   说明：不改摄像头逻辑，只改 centerCard 的显示尺寸
+   ========================================================= */
+
+.center-image-card{
+  position: fixed !important;
+
+  width: 100vw !important;
+  height: 100vh !important;
+
+  max-width: none !important;
+  max-height: none !important;
+
+  left: 50% !important;
+  top: 50% !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  backdrop-filter: none !important;
+
+  border-radius: 0 !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+
+  z-index: 999 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.94) !important;
+
+  transition:
+    opacity .45s ease,
+    transform .45s cubic-bezier(.22,1,.36,1) !important;
+
+  pointer-events: none !important;
+}
+
+.center-image-card.show{
+  opacity: 1 !important;
+  transform: translate(-50%,-50%) scale(1) !important;
+}
+
+.center-image-card img{
+  width: 100vw !important;
+  height: 100vh !important;
+
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+
+  object-fit: contain !important;
+  display: block !important;
+
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  filter:
+    drop-shadow(0 42px 110px rgba(0,0,0,.72))
+    drop-shadow(0 0 58px rgba(255,228,140,.22)) !important;
+
+  animation: fullHairFloatSafe 5.2s ease-in-out infinite;
+}
+
+@keyframes fullHairFloatSafe{
+  0%{ transform: translateY(0px);}
+  50%{ transform: translateY(-7px);}
+  100%{ transform: translateY(0px);}
+}
+
+
+/* =========================================================
+   标题栏修正：
+   1. 标题改为“凝视叙事 · 捣练图”
+   2. 副标题放到标题右侧
+   3. 副标题字号保持原来大小
+   ========================================================= */
+
+.header{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:34px !important;
+  text-align:left !important;
+  padding:10px 0 8px !important;
+  white-space:nowrap !important;
+}
+
+.header h1{
+  margin:0 !important;
+  line-height:1.05 !important;
+}
+
+.header p{
+  margin:0 !important;
+  font-size:14px !important;
+  line-height:1.2 !important;
+  color:rgba(255,255,255,.7) !important;
+}
+
+/* 小屏幕时避免挤压 */
+@media (max-width: 900px){
+  .header{
+    gap:16px !important;
+  }
+  .header h1{
+    font-size:34px !important;
+  }
+}
+
+
+/* =========================================================
+   最新发饰信息图适配
+   ========================================================= */
+
+.center-image-card{
+  width: 100vw !important;
+  height: 100vh !important;
+
+  left: 50% !important;
+  top: 50% !important;
+
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+
+  background: transparent !important;
+  overflow: visible !important;
+
+  transform: translate(-50%,-50%) scale(.96) !important;
+}
+
+.center-image-card.show{
+  transform: translate(-50%,-50%) scale(1) !important;
+}
+
+.center-image-card img{
+  width: auto !important;
+  height: 94vh !important;
+
+  max-width: 96vw !important;
+  max-height: 94vh !important;
+
+  object-fit: contain !important;
+
+  filter:
+    drop-shadow(0 40px 110px rgba(0,0,0,.72))
+    drop-shadow(0 0 60px rgba(255,228,140,.22));
+
+  animation: latestHairFloat 5s ease-in-out infinite;
+}
+
+@keyframes latestHairFloat{
+  0%{ transform: translateY(0px);}
+  50%{ transform: translateY(-8px);}
+  100%{ transform: translateY(0px);}
+}
+
+
+/* =========================================================
+   发饰信息整体微微上移
+   ========================================================= */
+
+.center-image-card{
+  top: 47% !important;
+}
+
+.center-image-card.show{
+  top: 47% !important;
+}
+
+
+/* =========================================================
+   双眨切换背面：背面图显示状态
+   ========================================================= */
+.center-image-card.back-mode{
+  position: fixed !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  left: 50% !important;
+  top: 47% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background: transparent !important;
+  z-index: 999 !important;
+}
+
+.center-image-card.back-mode img{
+  width: auto !important;
+  height: 90vh !important;
+  max-width: 92vw !important;
+  max-height: 90vh !important;
+  object-fit: contain !important;
+  filter:
+    drop-shadow(0 42px 110px rgba(0,0,0,.76))
+    drop-shadow(0 0 52px rgba(255,228,140,.20)) !important;
+}
+
+/* ===== 本版仅替换背面图，并强制保留背面悬浮效果 ===== */
+.center-image-card.back-mode img{
+  animation: latestHairFloat 5s ease-in-out infinite !important;
+}
+
+
+/* =========================================================
+   新增：高髻图鉴弹窗
+   独立于原来的 center-image-card / 双环髻弹窗，不替换原功能。
+   ========================================================= */
+.gaoji-image-card{
+  position: fixed !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  left: 50% !important;
+  top: 47% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  margin:0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-radius:0 !important;
+  overflow:visible !important;
+  box-shadow:none !important;
+  z-index: 1200 !important;
+  pointer-events:none !important;
+  opacity:0;
+  transform: translate(-50%,-50%) scale(.96) !important;
+  transition: opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1) !important;
+}
+
+.gaoji-image-card.show{
+  opacity:1 !important;
+  transform: translate(-50%,-50%) scale(1) !important;
+}
+
+.gaoji-image-card img{
+  width:auto !important;
+  height:94vh !important;
+  max-width:96vw !important;
+  max-height:94vh !important;
+  object-fit:contain !important;
+  display:block !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  filter:
+    drop-shadow(0 40px 110px rgba(0,0,0,.72))
+    drop-shadow(0 0 60px rgba(255,228,140,.22)) !important;
+  animation: gaojiInfoFloat 5s ease-in-out infinite;
+}
+
+@keyframes gaojiInfoFloat{
+  0%{ transform: translateY(0px); }
+  50%{ transform: translateY(-8px); }
+  100%{ transform: translateY(0px); }
+}
+
+
+/* =========================================================
+   本版按要求删除左、右原弹出信息图
+   只保留空占位，避免旧代码引用报错；页面不会再显示左/右图鉴弹窗。
+   ========================================================= */
+.deprecated-card{
+  display:none !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+
+/* =========================================================
+   本版优化：长方形聚焦框由18%缩窄为14%
+   目的：减少中间片段同时罩住双环髻人物和高髻人物的情况。
+   注意：真正弹窗判断仍以 script.js 中的人物核心热区为准。
+   ========================================================= */
+.focus-rect{
+  width:14% !important;
+}
+
+
+/* =========================================================
+   本版新增：高髻双眨切换背面图
+   高髻背面图显示5秒，并保留与正面一致的悬浮效果。
+   ========================================================= */
+.gaoji-image-card.back-mode{
+  position: fixed !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  left: 50% !important;
+  top: 47% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background: transparent !important;
+  z-index: 1200 !important;
+}
+
+.gaoji-image-card.back-mode img{
+  width:auto !important;
+  height:94vh !important;
+  max-width:96vw !important;
+  max-height:94vh !important;
+  object-fit:contain !important;
+  filter:
+    drop-shadow(0 40px 110px rgba(0,0,0,.72))
+    drop-shadow(0 0 60px rgba(255,228,140,.22)) !important;
+  animation: gaojiInfoFloat 5s ease-in-out infinite !important;
+}
+
+/* =========================================================
+   新增：双鬟髻图鉴弹窗
+   触发对象：左侧矮小女孩；女孩单独出现或与蓝衣/黄色衣服大人同框出现均触发。
+   展示逻辑：正面8秒；双眨后切换背面，背面3秒后消失。
+   ========================================================= */
+.shuangluan-image-card{
+  position: fixed !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  left: 50% !important;
+  top: 47% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  margin:0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-radius:0 !important;
+  overflow:visible !important;
+  box-shadow:none !important;
+  z-index: 1300 !important;
+  pointer-events:none !important;
+  opacity:0;
+  transform: translate(-50%,-50%) scale(.96) !important;
+  transition: opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1) !important;
+}
+
+.shuangluan-image-card.show{
+  opacity:1 !important;
+  transform: translate(-50%,-50%) scale(1) !important;
+}
+
+.shuangluan-image-card img{
+  width:auto !important;
+  height:94vh !important;
+  max-width:96vw !important;
+  max-height:94vh !important;
+  object-fit:contain !important;
+  display:block !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  filter:
+    drop-shadow(0 40px 110px rgba(0,0,0,.72))
+    drop-shadow(0 0 60px rgba(255,228,140,.22)) !important;
+  animation: shuangluanInfoFloat 5s ease-in-out infinite;
+}
+
+.shuangluan-image-card.back-mode{
+  z-index: 1300 !important;
+}
+
+.shuangluan-image-card.back-mode img{
+  width:auto !important;
+  height:94vh !important;
+  max-width:96vw !important;
+  max-height:94vh !important;
+  object-fit:contain !important;
+  filter:
+    drop-shadow(0 40px 110px rgba(0,0,0,.72))
+    drop-shadow(0 0 60px rgba(255,228,140,.22)) !important;
+  animation: shuangluanInfoFloat 5s ease-in-out infinite !important;
+}
+
+@keyframes shuangluanInfoFloat{
+  0%{ transform: translateY(0px); }
+  50%{ transform: translateY(-8px); }
+  100%{ transform: translateY(0px); }
+}
+
+/* =========================================================
+   本版微调：双鬟髻弹窗缩小并下移
+   解决“双鬟髻”标题与页面顶部“捣练图”标题重叠的问题。
+   只影响双鬟髻正面/背面弹窗，不改变双环髻、高髻和触发逻辑。
+   ========================================================= */
+.shuangluan-image-card{
+  top: 52% !important;
+  transform: translate(-50%,-50%) scale(.90) !important;
+}
+
+.shuangluan-image-card.show{
+  transform: translate(-50%,-50%) scale(.94) !important;
+}
+
+.shuangluan-image-card img{
+  height: 86vh !important;
+  max-height: 86vh !important;
+  max-width: 92vw !important;
+}
+
+.shuangluan-image-card.back-mode img{
+  height: 86vh !important;
+  max-height: 86vh !important;
+  max-width: 92vw !important;
+}
+
+/* =========================================================
+   新增：中间白衣坐姿女子 / 背向坐姿女子统一触发的“双鬟高髻”弹窗
+   逻辑与其他三种发型一致：正面常驻，快速双眨切背面，背面5秒消失。
+   ========================================================= */
+.middle-hair-image-card{
+  position: fixed !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  left: 50% !important;
+  top: 47% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  margin:0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-radius:0 !important;
+  overflow:visible !important;
+  box-shadow:none !important;
+  z-index: 1250 !important;
+  pointer-events:none !important;
+  opacity:0;
+  transform: translate(-50%,-50%) scale(.96) !important;
+  transition: opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1) !important;
+}
+
+.middle-hair-image-card.show{
+  opacity:1 !important;
+  transform: translate(-50%,-50%) scale(1) !important;
+}
+
+.middle-hair-image-card img{
+  width:auto !important;
+  height:94vh !important;
+  max-width:98vw !important;
+  max-height:94vh !important;
+  object-fit:contain !important;
+  display:block !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  filter:
+    drop-shadow(0 40px 110px rgba(0,0,0,.72))
+    drop-shadow(0 0 60px rgba(255,228,140,.22)) !important;
+  animation: middleHairInfoFloat 5s ease-in-out infinite;
+}
+
+.middle-hair-image-card.back-mode img{
+  width:auto !important;
+  height:94vh !important;
+  max-width:98vw !important;
+  max-height:94vh !important;
+  object-fit:contain !important;
+  animation: middleHairInfoFloat 5s ease-in-out infinite !important;
+}
+
+@keyframes middleHairInfoFloat{
+  0%{ transform: translateY(0px); }
+  50%{ transform: translateY(-8px); }
+  100%{ transform: translateY(0px); }
+}
+
+
+/* =========================================================
+   正面5秒展示版：不再展示四个发型背面，不再使用双眨切换。
+   保留四个正面弹窗的悬浮视觉效果。
+   ========================================================= */
+.center-image-card.back-mode,
+.gaoji-image-card.back-mode,
+.middle-hair-image-card.back-mode,
+.shuangluan-image-card.back-mode{
+  /* 保留兼容，但本版脚本不会添加 back-mode */
+}
+
+.center-image-card,
+.gaoji-image-card,
+.middle-hair-image-card,
+.shuangluan-image-card{
+  pointer-events:none !important;
+}
+
+.deprecated-card{
+  display:none !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+
+/* =========================================================
+   新增：左侧拉布人物区域的高髻垂鬓式弹窗
+   说明：只新增一张正面图，展示5秒；不影响其他四个发型。
+   ========================================================= */
+.left-chuibin-image-card{
+  z-index: 1260 !important;
+}
+.left-chuibin-image-card img{
+  width:auto !important;
+  height:94vh !important;
+  max-width:98vw !important;
+  max-height:94vh !important;
+  object-fit:contain !important;
+}
+
+
+/* =========================================================
+   新增：第一片段右侧站立女子 / 弯腰小孩触发的“双鬟垂髻”弹窗
+   只新增这一张正面图，展示5秒；不影响原有双环髻、双鬟髻、高髻等触发逻辑。
+   ========================================================= */
+.shuanghuan-chuibin-image-card{
+  z-index: 1270 !important;
+}
+.shuanghuan-chuibin-image-card img{
+  width:auto !important;
+  height:94vh !important;
+  max-width:98vw !important;
+  max-height:94vh !important;
+  object-fit:contain !important;
+}
